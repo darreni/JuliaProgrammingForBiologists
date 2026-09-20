@@ -158,7 +158,7 @@ Load `Impute` package:
 using Impute
 ```
 
-Now actually impute the missing genotype values:
+Now actually impute the missing genotype values (this can take maybe a minute---lot's of data!):
 
 ```julia
 @time imputed_genos = Impute.svd(genosOnly_with_missing)
@@ -180,6 +180,18 @@ end
 Gold symbols represent Golden-crowned Sparrows.
 Blue represent the _gambelii_ form of White-crowned Sparrows.
 Red represent that the _pugetensis_ form of White-crowned Sparrows.
+
+::: {.callout-note}
+## You can make an interactive PCA graph
+Let's say you want to zoom into the above graph and learn more about the identifies of particular points in the graph. You can use the `PlotlyJS` package for such interaction with graphs. Here we'll load this package and call use it to graph the PC values stored in our PCAmodel object produced above:
+```julia
+begin
+	using PlotlyJS  # answer yes to download and install 
+	plot(scatter(x = PCAmodel.PC1, y = PCAmodel.PC2, text=PCAmodel.metadata.ID, mode="markers"))
+end
+```
+The above will open the graph in a browser window. You can use the mouse to zoom in on rectangles of data, hover over points to learn more about them, and save the graph in modified form.
+:::
 
 ### Now let's produce a genotype-by-individual plot
 
