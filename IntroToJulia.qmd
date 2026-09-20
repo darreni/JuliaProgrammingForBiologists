@@ -490,7 +490,7 @@ Can you figure out how to call the above function in a way where you can input a
 
 Thousands of people around the world have contributed over 10,000 _packages_ that extend functionality of Julia. Installing these packages is easy.
 
-First, at the `julia>` prompt in the REPL, typing the right square bracket symbol `]` to activate the **package mode**. You will then see the `julia>` prompt change into a prompt that looks something like `(@v1.12) pkg>` . Then, type a command to add a package, e.g.:
+First, at the `julia>` prompt in the REPL, typing the right square bracket symbol `]` to activate the **package mode**. You will then see the `julia>` prompt change into a prompt that looks something like `(@v1.13) pkg>` . Then, type a command to add a package, e.g.:
 
 ```julia
 add Plots

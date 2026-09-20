@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.9.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -10,6 +10,9 @@
 
 <title>Arrays &amp; DataFrames – JuliaProgrammingForBiologists</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -70,15 +73,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="./Numbers.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-067f8ab80d092ae3595f7402c2c9b667.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-3d0a6a45cc3f2b84ee6588310bb4a4d4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-3f9fdd0bbfaeb16f944db9be691e127e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -121,8 +123,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">JuliaProgrammingForBiologists</span>
     </a>
@@ -165,10 +165,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-      <a href="./index.html" class="sidebar-logo-link">
-      </a>
-      </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
         <div id="quarto-search" class="" title="Search"></div>
@@ -435,7 +431,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="14" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="pp">@time</span> E <span class="op">=</span> <span class="fu">Array</span><span class="dt">{Float64}</span>(<span class="cn">undef</span>, <span class="fl">1000</span>, <span class="fl">1000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.007892 seconds (1.43 k allocations: 7.720 MiB, 99.12% compilation time)</code></pre>
+<pre><code>  0.007959 seconds (1.08 k allocations: 7.707 MiB, 99.16% compilation time)</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>1000×1000 Matrix{Float64}:
@@ -464,7 +460,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="16" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="pp">@time</span> F <span class="op">=</span> <span class="fu">ones</span>(<span class="fl">1000</span>,<span class="fl">1000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.031766 seconds (15 allocations: 7.657 MiB, 86.82% gc time)</code></pre>
+<pre><code>  0.003470 seconds (14 allocations: 7.657 MiB)</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>1000×1000 Matrix{Float64}:
@@ -779,25 +775,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
 <td style="text-align: left;">warbler</td>
 <td style="text-align: right;">11</td>
-<td style="text-align: right;">0.546341</td>
+<td style="text-align: right;">0.994721</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
 <td style="text-align: left;">wren</td>
 <td style="text-align: right;">9</td>
-<td style="text-align: right;">0.52475</td>
+<td style="text-align: right;">0.407664</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
 <td style="text-align: left;">sparrow</td>
 <td style="text-align: right;">28</td>
-<td style="text-align: right;">0.938806</td>
+<td style="text-align: right;">0.392303</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
 <td style="text-align: left;">flameback</td>
 <td style="text-align: right;">300</td>
-<td style="text-align: right;">0.209747</td>
+<td style="text-align: right;">0.530133</td>
 </tr>
 </tbody>
 </table>
@@ -863,28 +859,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
 <td style="text-align: left;">warbler</td>
 <td style="text-align: right;">11</td>
-<td style="text-align: right;">0.546341</td>
+<td style="text-align: right;">0.994721</td>
 <td style="text-align: left;">undetermined</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
 <td style="text-align: left;">wren</td>
 <td style="text-align: right;">9</td>
-<td style="text-align: right;">0.52475</td>
+<td style="text-align: right;">0.407664</td>
 <td style="text-align: left;">undetermined</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
 <td style="text-align: left;">sparrow</td>
 <td style="text-align: right;">28</td>
-<td style="text-align: right;">0.938806</td>
+<td style="text-align: right;">0.392303</td>
 <td style="text-align: left;">undetermined</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
 <td style="text-align: left;">flameback</td>
 <td style="text-align: right;">300</td>
-<td style="text-align: right;">0.209747</td>
+<td style="text-align: right;">0.530133</td>
 <td style="text-align: left;">undetermined</td>
 </tr>
 </tbody>
@@ -922,28 +918,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
 <td style="text-align: left;">warbler</td>
 <td style="text-align: right;">11</td>
-<td style="text-align: right;">0.546341</td>
+<td style="text-align: right;">0.994721</td>
 <td style="text-align: left;">small</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
 <td style="text-align: left;">wren</td>
 <td style="text-align: right;">9</td>
-<td style="text-align: right;">0.52475</td>
+<td style="text-align: right;">0.407664</td>
 <td style="text-align: left;">small</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
 <td style="text-align: left;">sparrow</td>
 <td style="text-align: right;">28</td>
-<td style="text-align: right;">0.938806</td>
+<td style="text-align: right;">0.392303</td>
 <td style="text-align: left;">medium</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
 <td style="text-align: left;">flameback</td>
 <td style="text-align: right;">300</td>
-<td style="text-align: right;">0.209747</td>
+<td style="text-align: right;">0.530133</td>
 <td style="text-align: left;">BIG</td>
 </tr>
 </tbody>
@@ -1394,7 +1390,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Copyright 2025, Darren Irwin</p>
+<p>Copyright 2024-2026, Darren Irwin</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

@@ -245,7 +245,7 @@ Some simulation ideas that come to mind, to get the ball rolling:
 * Path of growth of a cell (e.g. an axon?) according to some simple rules, perhaps in a way that avoids (or is attracted to) other cells.
 * Predator - prey dynamics on a landscape.
 * Change in allele frequencies over time, with random mating and no selection in a population of constant size (there is a name for this, which rhymes with "magnetic lift").
-* Simulation of how random mutations in a certain gene sequence might affect the amino acid structor of the encoded protein.
+* Simulation of how random mutations in a certain gene sequence might affect the amino acid structure of the encoded protein.
 
 ### Next steps
 
