@@ -90,7 +90,7 @@ Assigning values to named objects allows us to save values in memory and then co
 pop1 = 50; pop2 = 200; totalPop = pop1 + pop2
 ```
 
-The semicolons above are used to separate distinct expressions that Julia should evaluate before continuing to the next. This is called a _compound expresssion_ and allows you to enter several commands into the REPL at one time. Another way to enter a compound expression is with a _begin-end_ block:
+The semicolons above are used to separate distinct expressions that Julia should evaluate before continuing to the next. This is called a _compound expression_ and allows you to enter several commands into the REPL at one time. Another way to enter a compound expression is with a _begin-end_ block:
 
 ```{julia}
 begin
