@@ -13,5 +13,3 @@ _Thanks_: I have benefitted greatly from many excellent courses available from o
 This whole website was generated using Quarto, which allows embedding of runnable Julia code.
 
 To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
-
-(example added line)
