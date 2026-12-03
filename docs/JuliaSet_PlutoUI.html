@@ -402,18 +402,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">iterateZ</span>(z_init, c)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    max_iterations <span class="op">=</span> <span class="fl">100</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    threshold <span class="op">=</span> <span class="fl">2.5</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="fu">abs</span>(z_init) <span class="op">&gt;=</span> threshold</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fl">0</span>  <span class="co"># if z_init already far from origin</span></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> z_init</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="fl">0</span><span class="op">:</span>max_iterations</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> z_init</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="fl">0</span><span class="op">:</span>max_iterations</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="fu">abs</span>(z) <span class="op">&gt;=</span> threshold</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> i  <span class="co"># the number of iterations that it took to go above threshold</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end</span></span>
 <span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>        z <span class="op">=</span> <span class="fu">z_new</span>(z, c)</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="fu">abs</span>(z) <span class="op">&gt;=</span> threshold</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> i  <span class="co"># the number of iterations that it took to go above threshold</span></span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end</span></span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">-</span><span class="fl">5</span>   <span class="co"># did not go over threshold</span></span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">-</span><span class="fl">10</span>   <span class="co"># did not go over threshold</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>iterateZ (generic function with 1 method)</code></pre>
 </div>
@@ -422,10 +419,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="14" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">iterateZ</span>(<span class="fl">0</span> <span class="op">+</span> <span class="fl">0im</span>, <span class="fl">0.4</span> <span class="op">-</span> <span class="fl">0.2im</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>31</code></pre>
+<pre><code>32</code></pre>
 </div>
 </div>
-<p>So that take 31 iterations to go past the threshold.</p>
+<p>So that took 32 iterations to go past the threshold.</p>
 <p>Now, imagine trying a whole bunch of values for <em>c</em>, and graphing the results as a heat map along two dimensions, one for the real part of <em>c</em> and one for the imaginary part. Using our Julia skills, we can do it!</p>
 <div id="16" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>x_vals <span class="op">=</span> <span class="op">-</span><span class="fl">2.25</span><span class="op">:</span><span class="fl">0.001</span><span class="op">:</span><span class="fl">1.25</span>  <span class="co"># real part of the complex number</span></span>
@@ -444,7 +441,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>xRange2 <span class="op">=</span> <span class="op">-</span><span class="fl">0.73</span><span class="op">:</span><span class="fl">0.0001</span><span class="op">:-</span><span class="fl">0.68</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>yRange2 <span class="op">=</span> <span class="op">-</span><span class="fl">0.37</span><span class="op">:</span><span class="fl">0.0001</span><span class="op">:-</span><span class="fl">0.34</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>dataArray2 <span class="op">=</span> <span class="fu">makeMandelbrotArray</span>(xRange2, yRange2)</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">heatmap</span>(dataArray2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">heatmap</span>(xRange2, yRange2, dataArray2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="now-make-a-julia-set" class="level2">
 <h2 class="anchored" data-anchor-id="now-make-a-julia-set">Now make a Julia Set</h2>
@@ -497,6 +494,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="conclusion">Conclusion</h3>
 <p>The above might come across as a bit math-oriented for a biology-oriented programming course, but I have included it for several reasons:</p>
 <ul>
+<li>You might model a biological process and want to see how the outcome depends on the values of two parameters. The framework above gives you a structure for that—you just need to change the function that is running in each pixel of your heatmap (i.e.&nbsp;swap out <code>iterateZ()</code> for a function of your own design).</li>
 <li>A demonstration of how to use sliders etc. with PlutoUI, and the speed with which that propogates through the code. Imagine all the calculations being done to generate the images.</li>
 <li>The Mandelbrot Set and some of the Julia sets are examples of fractal patterns, and fractal-like patterns are common in biology.</li>
 <li>The images are beautiful! Feel free to play around with different colours, parameter settings, to get images you like even more.</li>
