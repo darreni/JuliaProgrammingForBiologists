@@ -352,7 +352,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>I’m adding a page here to demonstrate two things: * How to make some beautiful images with simple math. * How to use PlutoUI to add highly interactive user interfaces to your Pluto notebooks.</p>
+<p>I’m adding a page here to demonstrate two things:</p>
+<ul>
+<li>How to make some beautiful images with simple math.</li>
+<li>How to use PlutoUI to add highly interactive user interfaces to your Pluto notebooks.</li>
+</ul>
 <section id="lets-produce-an-image-of-the-mandelbrot-set" class="level2">
 <h2 class="anchored" data-anchor-id="lets-produce-an-image-of-the-mandelbrot-set">Let’s produce an image of the Mandelbrot Set</h2>
 <p>The Mandelbrot Set is famous in mathematics for showing how repeatedly applying a set of simple equations can result in strikingly beautiful images that have a fractal quality. Here we will use Julia to run the math and produce our own images, and then we’ll move on to a related concept called, amazingly, Julia Sets. It appeals to my (perhaps strange) sense of humour to used the Julia programming language to produce Julia Sets.</p>
@@ -458,17 +462,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>We can see from the above that our Julia Set depends on the value of <em>c</em> that we choose. Let’s make it easy to choose different values. For this, we will use the <strong>PlutoUI</strong> package to set up a way to use sliders for the user to choose variable values.</p>
 <section id="plutoui.jl" class="level3">
 <h3 class="anchored" data-anchor-id="plutoui.jl">PlutoUI.jl</h3>
-<div id="22" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="bu">Pkg;</span> Pkg.add("PlutoUI")</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="bu">Pkg;</span> Pkg.add("PlutoUI")</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">PlutoUI</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-cyan-fg ansi-bold">     Project</span> No packages added to or removed from `~/Documents/Github_repos_MacBookPro/JuliaProgrammingForBiologists/Project.toml`
-<span class="ansi-cyan-fg ansi-bold">    Manifest</span> No packages added to or removed from `~/Documents/Github_repos_MacBookPro/JuliaProgrammingForBiologists/Manifest.toml`
-</pre>
-</div>
-</div>
-</div>
 <p>(If in a Pluto notebook, you only have to write <code>using PlutoUI</code> and it will download, install, and bring in to the current session.)</p>
 <p>This package allows us to add all sorts of interesting ways to modify variable values in our Pluto notebook. For example, we can make a slider in this way:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="pp">@bind</span> demoVar1 <span class="fu">Slider</span>(<span class="fl">0</span><span class="op">:</span><span class="fl">0.5</span><span class="op">:</span><span class="fl">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

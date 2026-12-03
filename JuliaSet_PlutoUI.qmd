@@ -12,6 +12,7 @@ engine: julia
 ---
 
 I'm adding a page here to demonstrate two things:
+
 * How to make some beautiful images with simple math.
 * How to use PlutoUI to add highly interactive user interfaces to your Pluto notebooks.
 
@@ -129,7 +130,7 @@ We can see from the above that our Julia Set depends on the value of _c_ that we
 
 ### PlutoUI.jl
 
-```{julia}
+```julia
 import Pkg; Pkg.add("PlutoUI")
 using PlutoUI
 ```
