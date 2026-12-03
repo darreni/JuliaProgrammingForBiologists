@@ -35,6 +35,7 @@ website:
           - Randomization.qmd
           - LoadDataAnalyzeGraph.qmd
           - SimulationWithNewTypes.qmd
+          - JuliaSet_PlutoUI.qmd
           - UseVSCode.qmd
           - MoreFunThings.qmd
           - ResourcesForFurtherLearning.qmd
