@@ -16,6 +16,8 @@ I'm adding a page here to demonstrate two things:
 * How to make some beautiful images with simple math.
 * How to use PlutoUI to add highly interactive user interfaces to your Pluto notebooks.
 
+For the below, let's be working in the Pluto notebook environment (as PlutoUI user interface items work there, but not in the REPL).
+
 ## Let's produce an image of the Mandelbrot Set
 
 The Mandelbrot Set is famous in mathematics for showing how repeatedly applying a set of simple equations can result in strikingly beautiful images that have a fractal quality. Here we will use Julia to run the math and produce our own images, and then we'll move on to a related concept called, amazingly, Julia Sets. It appeals to my (perhaps strange) sense of humour to used the Julia programming language to produce Julia Sets.
@@ -31,28 +33,35 @@ z_new(z, c) = z^2 + c
 The idea for the Mandelbrot Set is that we will always start with z being at the origin---so the real part is zero and the imaginary part is zero, which you can think of as zero times the imaginary number _i_ (which is defined as the square root of -1):
 
 ```{julia}
-z_init = 0 + 0im    # in julia, the number i is written as im
+z_init1 = 0 + 0im    # in julia, the number i is written as im
 ```
 
 Now let's choose an example value for _c_:
 
 ```{julia}
-c_example = -0.5 + 0.5im
+c_example1 = -0.75 + 0.75im
 ```
 
 So we can then calculate the new value of z by applying our function:
 
 ```{julia}
-z = z_new(z_init, c_example)
+z_next1 = z_new(z_init1, c_example1)
 ```
 
-Let's do that repeatedly. Run this next code a few times:
+Let's do that repeatedly. Run this next code to iterate the function 10 times:
 
 ```{julia}
-z = z_new(z, c_example)
+begin
+	z = z_init1
+	println("Starting z equals $z.")
+	for i in 1:8
+		z = z_new(z, c_example1)
+		println("z in iteration $i equals $z.")
+	end
+end
 ```
 
-For this set of values, the numbers stay somewhat close to the origin. Try it again for a different value of _c_, for example `c_example = 0.75 - 0.75im`. For this value of _c_, you will see the iterated values of _z_ rapidly explode to numbers far from the origin.
+For this value of _c_, the iterated values of _z_ rapidly explode to numbers far from the origin (the origin is `0 + 0im`). Try it again for a different value of _c_, for example `c_example1 = 0.5 - 0.5im`. For this value of _c_, you will see the numbers stay somewhat close to the origin (although they get longer visually---because they just are shown with more degits of precision).
 
 We can write a function to determine whether, in a given number of iterations, the value of _z_ stays below a threshold distance from the origin, or alternatively goes beyond that:
 
@@ -82,32 +91,50 @@ So that took 32 iterations to go past the threshold.
 Now, imagine trying a whole bunch of values for _c_, and graphing the results as a heat map along two dimensions, one for the real part of _c_ and one for the imaginary part. Using our Julia skills, we can do it!
 
 ```{julia}
-x_vals = -2.25:0.001:1.25  # real part of the complex number
-y_vals = -1.5:0.001:1.5  # imaginary part of the complex number
-function makeMandelbrotArray(x_vals, y_vals)
-	[iterateZ(z_init, complex(x, y)) for y in y_vals, x in x_vals]
-end
-dataArray1 = makeMandelbrotArray(x_vals, y_vals);
+begin
+	x_vals = -2.25:0.001:1.25  # real part of the complex number
+	y_vals = -1.5:0.001:1.5  # imaginary part of the complex number
+	function makeMandelbrotArray(x_vals, y_vals)
+		[iterateZ(0 + 0im, complex(x, y)) for y in y_vals, x in x_vals]
+	end
+	dataArray1 = makeMandelbrotArray(x_vals, y_vals)
+end;
 ```
 
 ```{julia}
 using Plots
 ```
 
-```julia
+```{julia}
 heatmap(x_vals, y_vals, dataArray1)
 ```
 
 If you see a graph containing a strangely beautiful shape, then Behold, you are seeing the Mandelbrot Set!
 
+Let's make our plot more interpretable by adding labels and axis scales:
+
+```{julia}
+heatmap(x_vals, y_vals, dataArray1; 
+	title = "Mandelbrot Set",
+    xlabel = "Real part of _c_",
+    ylabel = "Imaginary part of _c_")
+```
+
 You can zoom in to parts by changing the range and resolution of the axes (we have to re-run the function to get more detail). Here's one I particularly like:
 
-```julia
-xRange2 = -0.73:0.0001:-0.68
-yRange2 = -0.37:0.0001:-0.34
-dataArray2 = makeMandelbrotArray(xRange2, yRange2)
-	heatmap(xRange2, yRange2, dataArray2)
+```{julia}
+begin
+	xRange2 = -0.73:0.00001:-0.68
+	yRange2 = -0.37:0.00001:-0.34
+	dataArray2 = makeMandelbrotArray(xRange2, yRange2)
+	heatmap(xRange2, yRange2, dataArray2; 
+		title = "A Small Part of the Mandelbrot Set", 
+		xlabel = "Real part of c",
+		ylabel = "Imaginary part of c")
+end
 ```
+
+The above image contains more than 15 million pixels, each representing one running of the `iterateZ` function. On my computer, this took about 6 seconds to run and graph.
 
 ## Now make a Julia Set
 
@@ -118,17 +145,16 @@ So let's set up the function to produce the image for a Julia Set:
 
 ```{julia}
 function makeJuliaArray(x_vals, y_vals, c_value)
-	complexNumArray = [complex(x, y) for x in x_vals, y in y_vals] 
-	iterate_f.(complexNumArray, c_value)
+	complexNumArray = [complex(x, y) for y in y_vals, x in x_vals] 
+	iterateZ.(complexNumArray, c_value)
 end
 ```
 
 We can see from the above that our Julia Set depends on the value of _c_ that we choose. Let's make it easy to choose different values. For this, we will use the **PlutoUI** package to set up a way to use sliders for the user to choose variable values.
 
-### PlutoUI.jl
+#### PlutoUI.jl
 
-```julia
-import Pkg; Pkg.add("PlutoUI")
+```{julia}
 using PlutoUI
 ```
 
@@ -143,7 +169,7 @@ This package allows us to add all sorts of interesting ways to modify variable v
 This creates a slider and binds it to the variable `demoVar1`. You can see the value by putting this in the next Pluto cell:
 
 ```julia
-md"The value of the variable _demoVar1_ is $demoVar1."
+md"The value of the variable `demoVar1` is $demoVar1."
 ```
 
 Try moving the slider around and see what the line above produces.
@@ -162,8 +188,7 @@ You now have sliders to change the values.
 To see the chosen values, in the next cell write:
 
 ```julia
-md"Your chosen real part is $realPart,
-and the imaginary part is ($imPart)_i_"
+md"Your chosen real part is $realPart and the imaginary part is $(imPart)_i_"
 ```
 
 Now make a way to choose how detailed our plot will be (more detail takes longer):
@@ -180,8 +205,12 @@ begin
 	pixelSize = 0.1 / detailMultiplier
 	xRange = -1.5:pixelSize:1.5  # real part
 	yRange = -1.3:pixelSize:1.3  # imaginary part
-	juliaArray2 = makeJuliaArray_loop(xRange, yRange, realPart + imPart)
-	heatmap(xRange, yRange, juliaArray2)
+	c = complex(realPart, imPart)
+	juliaArray2 = makeJuliaArray(xRange, yRange, c)
+	heatmap(xRange, yRange, juliaArray2; 
+		title = "A Julia Set for c = $c", 
+		xlabel = "Real part of c",
+		ylabel = "Imaginary part of c")
 end
 ```
 
