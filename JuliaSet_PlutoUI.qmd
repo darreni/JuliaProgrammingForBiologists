@@ -209,8 +209,8 @@ begin
 	juliaArray2 = makeJuliaArray(xRange, yRange, c)
 	heatmap(xRange, yRange, juliaArray2; 
 		title = "A Julia Set for c = $c", 
-		xlabel = "Real part of c",
-		ylabel = "Imaginary part of c")
+		xlabel = "Real part of z",
+		ylabel = "Imaginary part of z")
 end
 ```
 
